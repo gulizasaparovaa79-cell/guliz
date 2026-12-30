@@ -1,46 +1,52 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const searchInput = document.getElementById('searchInput');
-  const catButtons = document.querySelectorAll('.cat-btn');
-  const catCards = document.querySelectorAll('.cat-card');
+  const questionInput = document.getElementById('questionInput');
+  const tagButtons = document.querySelectorAll('.tag-btn');
+  const cards = document.querySelectorAll('.qa-card');
+  const emptyState = document.getElementById('emptyState');
 
-  let currentCategory = 'all';
-  let searchQuery = '';
+  let activeTopic = 'all';
+  let query = '';
 
-  
-  function filterCats() {
-    catCards.forEach((card) => {
-      const cardCategory = card.dataset.cat;
-      const cardName = card.dataset.name.toLowerCase();
+  function filterCards() {
+    let visibleCount = 0;
 
-      const matchesCategory = currentCategory === 'all' || cardCategory === currentCategory;
-      const matchesSearch = cardName.includes(searchQuery);
+    cards.forEach((card) => {
+      const topic = card.dataset.topic;
+      const keywords = card.dataset.keywords.toLowerCase();
+      const questionText = card.querySelector('.qa-card__question').textContent.toLowerCase();
+      const answerText = card.querySelector('.qa-card__answer').textContent.toLowerCase();
 
-      if (matchesCategory && matchesSearch) {
-        card.style.display = '';
+      const matchesTopic = activeTopic === 'all' || topic === activeTopic;
+      const matchesQuery =
+        query === '' ||
+        keywords.includes(query) ||
+        questionText.includes(query) ||
+        answerText.includes(query);
+
+      if (matchesTopic && matchesQuery) {
+        card.style.display = 'flex';
+        visibleCount++;
       } else {
         card.style.display = 'none';
       }
     });
+
+    emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
   }
 
 
-  searchInput.addEventListener('input', (e) => {
-    searchQuery = e.target.value.trim().toLowerCase();
-    filterCats();
+  questionInput.addEventListener('input', (e) => {
+    query = e.target.value.trim().toLowerCase();
+    filterCards();
   });
 
-  catButtons.forEach((btn) => {
+  tagButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      catButtons.forEach((b) => b.classList.remove('active'));
+      tagButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
-      currentCategory = btn.dataset.cat;
-      filterCats();
+      activeTopic = btn.dataset.topic;
+      filterCards();
     });
   });
 });
-
-function toggleLike(btn) {
-  btn.classList.toggle('liked');
-  btn.textContent = btn.classList.contains('liked') ? '❤️' : '🤍';
-}

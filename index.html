@@ -1,496 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свет Знаний — Вопросы и ответы об Исламе</title>
   <link rel="stylesheet" href="./src/css/style.css">
-  <title>Document</title>
 </head>
 <body>
- 
+
   <div class="app">
+    <header class="header">
+      <div class="header__icon">🕌</div>
+      <div class="header__text">
+        <h1 class="header__title">Свет Знаний</h1>
+        <p class="header__subtitle">Вопросы и ответы об Исламе, душе и вере</p>
+      </div>
+    </header>
 
     
-    <div class="tab-page active" id="page-cats">
-      <header class="header">
-        <div class="header__logo">🐱</div>
-        <div class="header__info">
-          <h1 class="header__title">Мир Кошек</h1>
-          <p class="header__status">Галерея • Ровно 50 фотографий</p>
-        </div>
-      </header>
-
+    <section class="ask-box">
+      <h2 class="ask-box__title">Задайте свой вопрос</h2>
+      <p class="ask-box__hint">Напишите слово (например: «хиджаб», «нафс», «намаз», «терпение») — ответ появится сразу</p>
       <div class="search">
-        <input class="search__input" id="searchInput" type="text" placeholder="Найти кошку по кличке или породе...">
+        <input class="search__input" id="questionInput" type="text" placeholder="Введите ваш вопрос или тему...">
       </div>
 
-      <div class="categories">
-        <button class="cat-btn active" data-cat="all">Все (50)</button>
-        <button class="cat-btn" data-cat="kitten">Котята</button>
-        <button class="cat-btn" data-cat="british">Британские</button>
-        <button class="cat-btn" data-cat="ginger">Рыжие</button>
-        <button class="cat-btn" data-cat="fluffy">Пушистые</button>
+      
+      <div class="quick-tags">
+        <button class="tag-btn active" data-topic="all">Все темы</button>
+        <button class="tag-btn" data-topic="hijab">О хиджабе</button>
+        <button class="tag-btn" data-topic="nafs">О нафсе</button>
+        <button class="tag-btn" data-topic="worship">Поклонение</button>
+        <button class="tag-btn" data-topic="character">Нрав и душа</button>
       </div>
+    </section>
 
-      <div class="cats-grid" id="catsContainer">
-        <!-- 1 - 10 -->
-        <div class="cat-card" data-id="1" data-cat="kitten" data-name="Барсик №1 Котёнок">
-          <img class="cat-card__img" src="./src/img/images (90).jpg" alt="Барсик №1">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Барсик №1</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
+    
+    <main class="qa-grid" id="qaContainer">
 
-        <div class="cat-card" data-id="2" data-cat="british" data-name="Мурка №2 Британская">
-          <img class="cat-card__img" src="./src/img/images (91).jpg" alt="Мурка №2">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Мурка №2</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
+      
+      <article class="qa-card" data-topic="hijab" data-keywords="хиджаб платок зачем носить скромность одежда">
+        <img class="qa-card__img" src="./src/img/WhatsApp Image 2026-12-30 at 14.40.53.jpeg" alt="Хиджаб в Исламе">
+        <div class="qa-card__body">
+          <span class="qa-card__badge">Хиджаб</span>
+          <h3 class="qa-card__question">Что такое хиджаб и в чём его главный смысл?</h3>
+          <p class="qa-card__answer">
+            Хиджаб — это не просто платок, а целомудрие, скромность и уважение к самой себе. Он защищает достоинство женщины, помогая окружающим ценить её ум, душу и характер, а не только внешность.
+          </p>
         </div>
+      </article>
 
-        <div class="cat-card" data-id="3" data-cat="ginger" data-name="Симба №3 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/images (92).jpg" alt="Симба №3">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Симба №3</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
+      
+      <article class="qa-card" data-topic="nafs" data-keywords="нафс душа эго желания борьба с собой">
+        <img class="qa-card__img" src="./src/img/WhatsApp Image 2026-12-30 at 14.42.22.jpeg" alt="Работа над нафсом">
+        <div class="qa-card__body">
+          <span class="qa-card__badge">Нафс</span>
+          <h3 class="qa-card__question">Что такое нафс и как его воспитывать?</h3>
+          <p class="qa-card__answer">
+            Нафс — это внутреннее «я» человека, его эго, страсти и сиюминутные желания. Воспитывать нафс — значит учиться контролировать гнев, лень и зависть, направляя душу к добрым делам и довольству Всевышнего.
+          </p>
         </div>
+      </article>
 
-        <div class="cat-card" data-id="4" data-cat="fluffy" data-name="Луна №4 Пушистая">
-          <img class="cat-card__img" src="./src/img/images (93).jpg" alt="Луна №4">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Луна №4</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
+      
+      <article class="qa-card" data-topic="worship" data-keywords="коран чтение зачем читать книга">
+        <img class="qa-card__img" src="./src/img/WhatsApp Image 2026-12-30 at 14.43.27.jpeg" alt="Священный Коран">
+        <div class="qa-card__body">
+          <span class="qa-card__badge">Поклонение</span>
+          <h3 class="qa-card__question">Почему важно читать Коран каждый день?</h3>
+          <p class="qa-card__answer">
+            Коран — это руководство для жизни и успокоение для сердца. Даже несколько аятов в день с размышлением над их смыслом очищают мысли, укрепляют веру и дают ответы в трудные минуты.
+          </p>
         </div>
+      </article>
 
-        <div class="cat-card" data-id="5" data-cat="kitten" data-name="Персик №5 Котёнок">
-          <img class="cat-card__img" src="./src/img/images (94).jpg" alt="Персик №5">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Персик №5</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
+      
+      <article class="qa-card" data-topic="worship" data-keywords="намаз молитва пять раз зачем">
+        <img class="qa-card__img" src="./src/img/WhatsApp Image 2026-12-30 at 14.43.31.jpeg" alt="Намаз и мечеть">
+        <div class="qa-card__body">
+          <span class="qa-card__badge">Поклонение</span>
+          <h3 class="qa-card__question">Что даёт человеку пятикратный намаз?</h3>
+          <p class="qa-card__answer">
+            Намаз — это прямая связь между рабом и Создателем. Он учит дисциплине, очищает от грехов и позволяет пять раз в день остановиться, отложить суету и обрести душевный покой.
+          </p>
         </div>
+      </article>
 
-        <div class="cat-card" data-id="6" data-cat="british" data-name="Оскар №6 Британская">
-          <img class="cat-card__img" src="./src/img/images (95).jpg" alt="Оскар №6">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Оскар №6</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
+    
+      <article class="qa-card" data-topic="worship" data-keywords="дуа мольба просьба аллах ответ">
+        <img class="qa-card__img" src="./src/img/WhatsApp Image 2026-12-30 at 14.45.03.jpeg" alt="Дуа — обращение к Всевышнему">
+        <div class="qa-card__body">
+          <span class="qa-card__badge">Поклонение</span>
+          <h3 class="qa-card__question">Как правильно делать дуа, чтобы оно было принято?</h3>
+          <p class="qa-card__answer">
+            Искренне, от чистого сердца и с твёрдой верой в милость Всевышнего. Дуа начинают с восхваления Аллаха и салавата Пророку ﷺ, просят за себя, родителей и всех верующих, не торопя ответ.
+          </p>
         </div>
+      </article>
 
-        <div class="cat-card" data-id="7" data-cat="ginger" data-name="Белла №7 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/images (96).jpg" alt="Белла №7">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Белла №7</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
+      
+      <article class="qa-card" data-topic="character" data-keywords="сабр терпение испытания трудности нафс">
+        <img class="qa-card__img" src="./src/img/WhatsApp Image 2026-12-30 at 14.45.05.jpeg" alt="Сабр и терпение">
+        <div class="qa-card__body">
+          <span class="qa-card__badge">Нрав и душа</span>
+          <h3 class="qa-card__question">Что такое сабр (терпение) и как он связан с нафсом?</h3>
+          <p class="qa-card__answer">
+            Сабр — это умение сохранять стойкость, не жаловаться при испытаниях и удерживать свой нафс от запретного. Истинное терпение проявляется в первый момент трудности и приносит огромную награду.
+          </p>
         </div>
+      </article>
 
-        <div class="cat-card" data-id="8" data-cat="fluffy" data-name="Лео №8 Пушистая">
-          <img class="cat-card__img" src="./src/img/images (97).jpg" alt="Лео №8">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Лео №8</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
+    </main>
 
-        <div class="cat-card" data-id="9" data-cat="kitten" data-name="Тигра №9 Котёнок">
-          <img class="cat-card__img" src="./src/img/images (98).jpg" alt="Тигра №9">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Тигра №9</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
+    
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <p>По вашему запросу готовой карточки пока нет. Попробуйте ввести: <strong>хиджаб</strong>, <strong>нафс</strong>, <strong>коран</strong>, <strong>намаз</strong> или <strong>сабр</strong>.</p>
+    </div>
+  </div>
 
-        <div class="cat-card" data-id="10" data-cat="british" data-name="Соня №10 Британская">
-          <img class="cat-card__img" src="./src/img/images (99).jpg" alt="Соня №10">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Соня №10</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <!-- 11 - 20 -->
-        <div class="cat-card" data-id="11" data-cat="ginger" data-name="Барсик №11 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (27).webp alt="Барсик №11">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Барсик №11</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="12" data-cat="fluffy" data-name="Мурка №12 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (28).webp" alt="Мурка №12">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Мурка №12</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="13" data-cat="kitten" data-name="Симба №13 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (29).webp" alt="Симба №13">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Симба №13</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="14" data-cat="british" data-name="Луна №14 Британская">
-          <img class="cat-card__img" src="./src/img/i (30).webp" alt="Луна №14">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Луна №14</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="15" data-cat="ginger" data-name="Персик №15 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (31).webp" alt="Персик №15">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Персик №15</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="16" data-cat="fluffy" data-name="Оскар №16 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (32).webp" alt="Оскар №16">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Оскар №16</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-<div class="cat-card" data-id="17" data-cat="kitten" data-name="Белла №17 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (33).webp" alt="Белла №17">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Белла №17</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="18" data-cat="british" data-name="Лео №18 Британская">
-          <img class="cat-card__img" src="./src/img/i (34).webp" alt="Лео №18">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Лео №18</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="19" data-cat="ginger" data-name="Тигра №19 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (35).webp" alt="Тигра №19">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Тигра №19</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="20" data-cat="fluffy" data-name="Соня №20 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (36).webp" alt="Соня №20">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Соня №20</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <!-- 21 - 30 -->
-        <div class="cat-card" data-id="21" data-cat="kitten" data-name="Барсик №21 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (37).webp" alt="Барсик №21">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Барсик №21</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="22" data-cat="british" data-name="Мурка №22 Британская">
-          <img class="cat-card__img" src="./src/img/i (38).webp" alt="Мурка №22">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Мурка №22</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="23" data-cat="ginger" data-name="Симба №23 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (39).webp" alt="Симба №23">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Симба №23</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="24" data-cat="fluffy" data-name="Луна №24 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (40).webp" alt="Луна №24">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Луна №24</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="25" data-cat="kitten" data-name="Персик №25 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (41).webp" alt="Персик №25">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Персик №25</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="26" data-cat="british" data-name="Оскар №26 Британская">
-          <img class="cat-card__img" src="./src/img/i (42).webp" alt="Оскар №26">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Оскар №26</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="27" data-cat="ginger" data-name="Белла №27 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (43).webp" alt="Белла №27">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Белла №27</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="28" data-cat="fluffy" data-name="Лео №28 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (44).webp" alt="Лео №28">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Лео №28</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="29" data-cat="kitten" data-name="Тигра №29 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (44).webp" alt="Тигра №29">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Тигра №29</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="30" data-cat="british" data-name="Соня №30 Британская">
-          <img class="cat-card__img" src="./src/img/i (46).webp" alt="Соня №30">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Соня №30</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <!-- 31 - 40 -->
-        <div class="cat-card" data-id="31" data-cat="ginger" data-name="Барсик №31 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (47).webp" alt="Барсик №31">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Барсик №31</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="32" data-cat="fluffy" data-name="Мурка №32 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (48).webp" alt="Мурка №32">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Мурка №32</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="33" data-cat="kitten" data-name="Симба №33 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (49).webp" alt="Симба №33">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Симба №33</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="34" data-cat="british" data-name="Луна №34 Британская">
-          <img class="cat-card__img" src="./src/img/i (50).webp" alt="Луна №34">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Луна №34</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="35" data-cat="ginger" data-name="Персик №35 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (51).webp" alt="Персик №35">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Персик №35</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-        <div class="cat-card" data-id="36" data-cat="fluffy" data-name="Оскар №36 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (52).webp" alt="Оскар №36">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Оскар №36</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="37" data-cat="kitten" data-name="Белла №37 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (53).webp" alt="Белла №37">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Белла №37</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="38" data-cat="british" data-name="Лео №38 Британская">
-          <img class="cat-card__img" src="./src/img/i (54).webp" alt="Лео №38">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Лео №38</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="39" data-cat="ginger" data-name="Тигра №39 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (55).webp" alt="Тигра №39">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Тигра №39</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="40" data-cat="fluffy" data-name="Соня №40 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (56).webp" alt="Соня №40">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Соня №40</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <!-- 41 - 50 -->
-        <div class="cat-card" data-id="41" data-cat="kitten" data-name="Барсик №41 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (57).webp" alt="Барсик №41">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Барсик №41</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="42" data-cat="british" data-name="Мурка №42 Британская">
-          <img class="cat-card__img" src="./src/img/i (58).webp" alt="Мурка №42">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Мурка №42</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="43" data-cat="ginger" data-name="Симба №43 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (59).webp" alt="Симба №43">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Симба №43</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="44" data-cat="fluffy" data-name="Луна №44 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (60).webp" alt="Луна №44">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Луна №44</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="45" data-cat="kitten" data-name="Персик №45 Котёнок">
-          <img class="cat-card__img" src="./src/img/i (61).webp" alt="Персик №45">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Персик №45</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="46" data-cat="british" data-name="Оскар №46 Британская">
-          <img class="cat-card__img" src="./src/img/i (62).webp" alt="Оскар №46">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Оскар №46</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="47" data-cat="ginger" data-name="Белла №47 Рыжий кот">
-          <img class="cat-card__img" src="./src/img/i (63).webp" alt="Белла №47">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Рыжий кот</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Белла №47</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Солнечный и ласковый</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="48" data-cat="fluffy" data-name="Лео №48 Пушистая">
-          <img class="cat-card__img" src="./src/img/i (64).webp" alt="Лео №48">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Пушистая</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Лео №48</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Мягкая шерсть и громкое мурчание</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="49" data-cat="kitten" data-name="Тигра №49 Котёнок">
-          <img class="cat-card__img" src="./src/img/cbc0b8b76ccecc37dc994ffd618646cb.jpg" alt="Тигра №49">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Котёнок</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Тигра №49</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Игривый и любопытный малыш</p>
-          </div>
-        </div>
-
-        <div class="cat-card" data-id="50" data-cat="british" data-name="Соня №50 Британская">
-          <img class="cat-card__img" src="./src/img/i (65).webp" alt="Соня №50">
-          <div class="cat-card__info">
-            <span class="cat-card__tag">Британская</span>
-            <div class="cat-card__top"><h3 class="cat-card__name">Соня №50</h3><button class="like-btn" onclick="toggleLike(this)">🤍</button></div>
-            <p class="cat-card__desc">Плюшевый и спокойный друг</p>
-          </div>
-        </div>
-
-      </div> 
-    </div> 
-
-  </div> 
   <script src="./src/js/main.js"></script>
-
 </body>
 </html>
